@@ -319,8 +319,6 @@ textarea.out{font-size:12px}
 .care-steps li{grid-template-columns:auto 1fr}
 .fig-btn{cursor:zoom-in}
 a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:center}
-#p-arquivo .btn-row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
-#p-arquivo .btn-row .pri{grid-column:1/-1;padding:16px;font-size:17px}
 /* ilustrações dos cartões do cuidador */
 .care-steps li.has-ill{grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 16px;align-items:start}
 .care-steps li.has-ill .t,.care-steps li.has-ill .d{grid-column:2}
@@ -347,9 +345,30 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
 </style>
 
 <div class="app">
-<header class="topbar"><b>Guia Técnico</b><span>Saúde bucal domiciliar</span></header>
+<style>
+.topbar-home{all:unset;cursor:pointer;display:inline-flex;align-items:baseline}
+.cover{min-height:calc(100dvh - 160px);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px 0 40px}
+.cover .eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.cover-title{font:800 clamp(30px,8vw,42px)/1.18 var(--f-display);letter-spacing:-.02em;color:var(--brand);text-wrap:balance;margin:0}
+.cover-lead{font-size:17px;line-height:1.5;color:var(--muted);max-width:52ch;margin:0}
+.cover-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.cover-actions .btn{width:100%;padding:15px 18px;font-size:16px;text-align:center}
+</style>
+<header class="topbar"><button type="button" class="topbar-home" data-go="tab-cover"><b>Guia Técnico</b></button><span>Saúde bucal domiciliar</span></header>
 <main id="main">
-<section class="panel" id="panel-guia">
+<section class="panel" id="panel-cover">
+  <div class="cover">
+    <div class="eyebrow">Atenção Primária à Saúde · Manaus, 2026</div>
+    <h1 class="cover-title">Guia Técnico para Visita Domiciliar em Saúde Bucal</h1>
+    <p class="cover-lead">Teoria, ferramentas de campo e checklist da mala para a visita domiciliar do cirurgião-dentista.</p>
+    <div class="cover-actions">
+      <button class="btn pri" type="button" data-go="tab-guia">Abrir o guia</button>
+      <button class="btn" type="button" data-go="tab-checklist">Checklist da mala</button>
+      <button class="btn" type="button" data-go="tab-campo">Ferramentas de campo</button>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-guia" hidden>
   <div class="intro"><div class="eyebrow">Teoria</div><h1>Guia Técnico</h1>
   <p>Toque em um capítulo para abrir. Atenção Domiciliar em saúde bucal na APS.</p>
   <input class="srch" id="q" type="search" placeholder="Buscar no guia (ex.: ART, OHAT, CEO)" aria-label="Buscar no guia" autocomplete="off"><div class="cnt" id="qCount" aria-live="polite"></div></div>
@@ -852,19 +871,8 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
     <p><a href="#s14">Ler a teoria (seção 1.4)</a></p>
   </div>
 </div></details>
-<details class="chapter" id="p-art"><summary><span class="sm"><span class="k">Ferramenta 2 · seção 4.1</span><span class="t">ART passo a passo</span></span><i class="chev" aria-hidden="true"></i></summary><div class="body">
-  
-  <div class="sub">
-    <div class="tool"><div class="tool-body">
-      <div class="prog"><span id="artCount">0 de 9</span><div class="bar"><i id="artBar"></i></div></div>
-      <ol class="art-steps" id="artSteps"></ol>
-      <div class="btn-row"><button class="btn" type="button" id="artReset">Reiniciar</button></div>
-    </div></div>
-    <div class="note"><span class="lbl">Orientação</span><p>A execução deve respeitar a indicação clínica, o treinamento profissional, as instruções de uso do material restaurador e o protocolo institucional. Proporção, tempo de manipulação, condicionamento e proteção superficial seguem as instruções do fabricante do cimento de ionômero de vidro utilizado.</p></div>
-    <p><a href="#s41">Ler a teoria (seção 4.1)</a></p>
-  </div>
-</div></details>
-<details class="chapter" id="p-ohat"><summary><span class="sm"><span class="k">Ferramenta 3 · Apêndice A</span><span class="t">Ficha OHAT</span></span><i class="chev" aria-hidden="true"></i></summary><div class="body">
+
+<details class="chapter" id="p-ohat"><summary><span class="sm"><span class="k">Ferramenta 2 · Apêndice A</span><span class="t">Ficha OHAT</span></span><i class="chev" aria-hidden="true"></i></summary><div class="body">
   
   <div class="sub">
     <h4 style="margin-top:0">1. Rastreio clínico de saúde bucal (OHAT)</h4>
@@ -882,12 +890,24 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
     <p style="margin-top:14px"><a href="#ap-a">Ler a teoria (Apêndice A)</a></p>
   </div>
 </div></details>
-<details class="chapter" id="p-fluxo"><summary><span class="sm"><span class="k">Ferramenta 4 · Anexo A</span><span class="t">Fluxo de decisão clínica domiciliar</span></span><i class="chev" aria-hidden="true"></i></summary><div class="body">
+<details class="chapter" id="p-fluxo"><summary><span class="sm"><span class="k">Ferramenta 3 · Anexo A</span><span class="t">Fluxo de decisão clínica domiciliar</span></span><i class="chev" aria-hidden="true"></i></summary><div class="body">
   
   <div class="sub">
     <p>Responda as perguntas em sequência para chegar à conduta indicada.</p>
     <div class="tool"><div class="tool-body"><div id="wiz"></div></div></div>
     <p><a href="#anexo-a">Ler a teoria (Anexo A)</a></p>
+  </div>
+</div></details>
+<details class="chapter" id="p-art"><summary><span class="sm"><span class="k">Ferramenta 4 · seção 4.1</span><span class="t">ART passo a passo</span></span><i class="chev" aria-hidden="true"></i></summary><div class="body">
+  
+  <div class="sub">
+    <div class="tool"><div class="tool-body">
+      <div class="prog"><span id="artCount">0 de 9</span><div class="bar"><i id="artBar"></i></div></div>
+      <ol class="art-steps" id="artSteps"></ol>
+      <div class="btn-row"><button class="btn" type="button" id="artReset">Reiniciar</button></div>
+    </div></div>
+    <div class="note"><span class="lbl">Orientação</span><p>A execução deve respeitar a indicação clínica, o treinamento profissional, as instruções de uso do material restaurador e o protocolo institucional. Proporção, tempo de manipulação, condicionamento e proteção superficial seguem as instruções do fabricante do cimento de ionômero de vidro utilizado.</p></div>
+    <p><a href="#s41">Ler a teoria (seção 4.1)</a></p>
   </div>
 </div></details>
 <details class="chapter" id="p-arquivo"><summary><span class="sm"><span class="k">Ferramenta 5</span><span class="t">Gerar arquivo com as respostas</span></span><i class="chev" aria-hidden="true"></i></summary><div class="body">
@@ -897,8 +917,6 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
     <div class="btn-row" style="margin:0 0 12px">
       <button class="btn pri" type="button" id="cpBtn">Copiar resumo</button>
       <a class="btn" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-      <button class="btn" type="button" id="dlTxt">Baixar (.txt)</button>
-      <button class="btn" type="button" id="dlJson">Baixar (.json)</button>
     </div>
     <div class="legend-line" id="dlMsg" aria-live="polite" style="min-height:1.4em"></div>
     <textarea class="out" id="report" readonly aria-label="Prévia do resumo" style="min-height:360px"></textarea>
@@ -918,7 +936,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
 </main>
 </div>
 <nav class="tabbar" aria-label="Seções">
-  <button type="button" data-tab="guia" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg>Guia</button>
+  <button type="button" data-tab="guia" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg>Guia</button>
   <button type="button" data-tab="checklist" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M8.5 13.5l2.5 2.5 4.5-5"/></svg>Checklist</button>
   <button type="button" data-tab="campo" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg>Campo</button>
   <button type="button" data-go="p-arquivo" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Arquivo</button>
@@ -1135,14 +1153,6 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
   ['input','change','click'].forEach(function(ev){$('#main').addEventListener(ev,function(e){if(!e.target.closest||!e.target.closest('#p-arquivo'))sched()})});
   refresh();
 
-  async function saveFile(name,data){
-    var d=null; try{d=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
-    if(!d){msg.textContent='Este aparelho ou aplicativo não permite baixar arquivos direto desta página. Toque em "Copiar resumo" e cole em Notas, WhatsApp ou e-mail.';return}
-    try{var r=await d.save({filename:name,data:data});msg.textContent='Confirmado: '+name+'. Se o arquivo não aparecer, use "Copiar resumo".'}
-    catch(e){var c=e&&e.code;msg.textContent=c==='declined'?'Download cancelado.':c==='rate_limited'?'Aguarde alguns segundos e toque de novo.':'Não foi possível salvar o arquivo ('+(c||'erro desconhecido')+'). Toque em "Copiar resumo" e cole em Notas, WhatsApp ou e-mail.'}
-  }
-  $('#dlTxt').addEventListener('click',function(){var o=collect();saveFile('respostas-guia-tecnico-'+o.dataArquivo+'.txt',toText(o))});
-  $('#dlJson').addEventListener('click',function(){var o=collect();saveFile('respostas-guia-tecnico-'+o.dataArquivo+'.json',JSON.stringify(o,null,2))});
   $('#cpBtn').addEventListener('click',function(){
     refresh();var txt=rep.value;
     function fb(){rep.focus();rep.select();try{rep.setSelectionRange(0,rep.value.length)}catch(e){}msg.textContent='Não consegui copiar sozinho. O texto abaixo está selecionado: toque e segure nele e escolha Copiar.'}
@@ -1161,6 +1171,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
     window.scrollTo(0,0);
   }
   function goTo(id){
+    if(id==='tab-cover'){showTab('cover');return}
     if(id==='tab-guia'){showTab('guia');return}
     if(id==='tab-campo'){showTab('campo');return}
     if(id==='tab-checklist'){showTab('checklist');return}
@@ -1170,7 +1181,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink);text-align:cent
     setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.tab)})});
-  $('[data-go]').addEventListener('click',function(){goTo(this.dataset.go)});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){goTo(this.dataset.go)})});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     e.preventDefault();goTo(a.getAttribute('href').slice(1));
